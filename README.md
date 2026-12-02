@@ -1,116 +1,168 @@
-01AI0511 – Artificial Intelligence Lab
+# 01AI0511 – Artificial Intelligence Lab
+## Introduction
 
-Author: P.Mani Sai(Enrollment No. 92400118932)
+This repository contains my Artificial Intelligence Lab practical programs developed using Python.
 
-This repository contains my lab work for the Artificial Intelligence Lab course (01AI0511). Each practical is implemented in Python and covers a core AI topic: adversarial search, expert systems, constraint satisfaction, probabilistic reasoning, applied AI and ethics, planning, reinforcement learning, logical inference and supervised learning.
+These practicals help us understand how Artificial Intelligence works and how it solves different real-world problems using searching algorithms, logical reasoning, planning and machine learning.
 
-Table of Contents
-#	Practical	Technique	Folder
-4	Tic-Tac-Toe game-playing agent	Minimax + Alpha-Beta Pruning	practical-04-minimax-alpha-beta
-5	Laptop troubleshooting expert system	Rule-based (IF-THEN) inference	practical-05-expert-system
-6	Map colouring	CSP – Backtracking + consistency checking	practical-06-csp-map-coloring
-7	Disease diagnosis (Flu vs Cold)	Bernoulli Naive Bayes classifier	practical-07-bayesian-classifier
-8	Spam message classifier	Multinomial Naive Bayes + ethics notes	practical-08-mini-ai-app
-9	Blocks World planner	STRIPS / Goal-Stack Planning	practical-09-strips-planning
-10	4×4 stochastic Grid World	Value Iteration (MDP)	practical-10-value-iteration
-11	"West is a criminal" reasoning	Forward chaining on Horn clauses	practical-11-logic-inference
-12	Iris classification comparison	k-NN vs Decision Tree vs Naive Bayes	practical-12-model-comparison
-Practical Summaries
-Practical 4 – Game-Playing Agent (Minimax + Alpha-Beta Pruning)
+## List of Practicals
 
-A Tic-Tac-Toe agent that plays optimally. The AI plays X (maximiser) and the human plays O (minimiser). Minimax scores terminal states (+1 AI win, −1 human win, 0 draw), and alpha-beta pruning cuts branches that cannot affect the final decision.
+| Practical No. | Practical Name | Technique Used |
+|---|---|---|
+| 4 | Tic-Tac-Toe Game | Minimax and Alpha-Beta Pruning |
+| 5 | Laptop Troubleshooting | Rule-Based Expert System |
+| 6 | Map Colouring | CSP and Backtracking |
+| 7 | Disease Diagnosis (Flu vs Cold) | Naive Bayes |
+| 8 | Spam Message Classification | Multinomial Naive Bayes |
+| 9 | Blocks World Planning | STRIPS Planning |
+| 10 | Grid World | Value Iteration (MDP) |
+| 11 | West is a Criminal | Forward Chaining |
+| 12 | Iris Flower Classification | k-NN, Decision Tree and Naive Bayes |
 
-Key functions: show_board, winner, empty_boxes, minimax, best_move, play_game
-Result: against a human player the AI never loses; the sample game ended in a draw.
-Practical 5 – Rule-Based Expert System
+## Practical Details
 
-A laptop troubleshooting advisor built from IF-THEN rules. The user answers three yes/no questions (does it turn on, does the internet work, is it slow) and the system returns advice such as checking the charger, restarting the router or closing unused programs.
+### Practical 4 – Tic-Tac-Toe Game
 
-Practical 6 – Constraint Satisfaction Problem (Map Colouring)
+- Developed a Tic-Tac-Toe game using Python.
+- AI plays against a human player.
+- Used Minimax to find the best move.
+- Used Alpha-Beta Pruning to reduce unnecessary calculations.
+- Result: AI plays optimally and never loses.
 
-Colours a 4-region map (A, B, C, D) with 3 colours so that no two adjacent regions share a colour, using recursive backtracking and an is_consistent check.
+### Practical 5 – Laptop Troubleshooting Expert System
 
-A = Red, B = Green, C = Blue, D = Red
-Practical 7 – Probabilistic Classifier (Naive Bayes Diagnosis)
+- Developed a system to identify laptop problems.
+- The user answers three Yes/No questions.
+- The system provides solutions based on the answers.
+- Example: Check the charger if the laptop does not turn on.
 
-Uses scikit-learn's BernoulliNB on binary symptom data to classify a patient as Flu or Cold, and uses predict_proba to inspect the class probabilities behind each prediction.
+### Practical 6 – Map Colouring
 
-Practical 8 – Mini-AI Application: Spam Classifier
+- Used three colours to colour four regions.
+- Neighbouring regions cannot have the same colour.
+- Used Constraint Satisfaction Problem (CSP) and Backtracking.
 
-A text classifier built with CountVectorizer (bag-of-words) and MultinomialNB that labels messages as Spam or Not Spam, with an interactive input for testing new messages.
+**Example Output:**
+```text
+A = Red
+B = Green
+C = Blue
+D = Red
+```
 
-Ethics & explainability considerations
+### Practical 7 – Disease Diagnosis
 
-Fairness / bias: the model learns only from its training data; a small or unrepresentative dataset can cause legitimate messages to be flagged as spam.
-Privacy: real email or message data contains personal information and must be collected, stored and used with consent.
-Explainability: Naive Bayes is transparent – predictions can be traced to individual word probabilities, which makes decisions easy to audit.
-Accountability: false positives (blocking real messages) should be reviewable by a human.
-Practical 9 – STRIPS / Goal-Stack Planning (Blocks World)
+- Developed a system to identify Flu or Cold.
+- Used Bernoulli Naive Bayes.
+- The system checks symptoms and predicts the disease.
+- Used the Scikit-learn library.
 
-Solves a 3-block problem (initial: C on A; A, B on table → goal: A on B on C) using a MOVE(block, dest) operator with preconditions and effects. The planner pushes unmet preconditions (e.g. CLEAR(A)) onto the goal stack and prints a full trace.
+### Practical 8 – Spam Message Classification
 
-Plan: 1. MOVE(B -> C)   2. MOVE(C -> Table)   3. MOVE(A -> B)
-Practical 10 – Value Iteration (Grid World MDP)
+- Developed a system to identify spam messages.
+- Classifies messages as Spam or Not Spam.
+- Used CountVectorizer and Multinomial Naive Bayes.
+- Also studied AI ethics, fairness, privacy and explainability.
 
-Computes the optimal value function and policy for a 4×4 stochastic grid world with a goal (+1), a pit (−1), a wall and a step reward of −0.04.
+### Practical 9 – Blocks World Planning
 
-Transition model: 0.8 intended direction, 0.1 slip to each perpendicular direction
-Parameters: γ = 0.9, θ = 1e-4
-Converges in 19 iterations; the policy is printed as direction arrows.
-Practical 11 – Logical Inference (Forward Chaining)
+- Developed a system to arrange blocks in the required order.
+- Used STRIPS and Goal-Stack Planning.
+- The system moves blocks according to the given goal.
 
-Represents the classic "West is a criminal" problem as Horn clauses and uses a forward-chaining engine to derive criminal(West) in two iterations.
+**Example Plan:**
+```text
+1. MOVE(B -> C)
+2. MOVE(C -> Table)
+3. MOVE(A -> B)
+```
 
-missile(x) -> weapon(x)
-enemy(x, America) -> hostile(x)
-american(x) & weapon(y) & sells(x,y,z) & hostile(z) -> criminal(x)
-Practical 12 – Comparing Learning Models on Iris
+### Practical 10 – Value Iteration (Grid World)
 
-Compares three classifiers on the Iris dataset (stratified 70/30 split):
+- Created a 4×4 Grid World.
+- The agent moves towards the goal.
+- It avoids obstacles and dangerous positions.
+- Used Markov Decision Process (MDP) and Value Iteration.
+- Result: Found the optimal values and policy.
 
-Model	Test Accuracy
-k-NN (k = 5, scaled features)	0.9111
-Decision Tree (max_depth = 3)	0.9778
-Gaussian Naive Bayes	0.9111
+### Practical 11 – Logical Inference (West is a Criminal)
 
-The Decision Tree performed best on this split; all models separated setosa perfectly, with the few errors between versicolor and virginica.
+- Used logical rules to determine whether West is a criminal.
+- Applied Forward Chaining.
+- The system checks facts and applies rules to reach a conclusion.
+- Result: Derived `criminal(West)`.
 
-Getting Started
-Prerequisites
-Python 3.8+
-Jupyter Notebook / Google Colab (Practicals 4–8 were written as notebooks)
-Installation
-bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
+### Practical 12 – Iris Flower Classification
+
+- Used the Iris flower dataset.
+- Compared three Machine Learning algorithms:
+  1. k-Nearest Neighbours (k-NN)
+  2. Decision Tree
+  3. Gaussian Naive Bayes
+
+**Accuracy Results:**
+
+| Algorithm | Accuracy |
+|---|---|
+| k-NN | 91.11% |
+| Decision Tree | 97.78% |
+| Gaussian Naive Bayes | 91.11% |
+
+Result: Decision Tree achieved the highest accuracy of 97.78%.
+
+## Requirements
+
+- Python 3.8 or above
+- Jupyter Notebook or Google Colab
+- Scikit-learn library
+
+## Installation
+
+Install the required library using:
+
+```bash
 pip install scikit-learn
+```
 
-Only Practicals 7, 8 and 12 need an external library (scikit-learn). The rest use the Python standard library.
+## How to Run
 
-Running a practical
-bash
-# Script-based practicals (9, 10, 11, 12)
+**For Python programs:**
+
+```bash
 python practical-10-value-iteration/value_iteration.py
+```
 
-# Notebook-based practicals (4–8)
-jupyter notebook practical-04-minimax-alpha-beta/practical4.ipynb
-Suggested Repository Structure
-.
-├── README.md
-├── practical-04-minimax-alpha-beta/
-├── practical-05-expert-system/
-├── practical-06-csp-map-coloring/
-├── practical-07-bayesian-classifier/
-├── practical-08-mini-ai-app/
-├── practical-09-strips-planning/
-├── practical-10-value-iteration/
-├── practical-11-logic-inference/
-├── practical-12-model-comparison/
-└── reports/            # PDF lab reports
-Concepts Covered
+**For Jupyter Notebook programs:**
 
-Minimax · Alpha-Beta Pruning · Expert Systems · Constraint Satisfaction · Backtracking · Naive Bayes · Text Classification · STRIPS Planning · Markov Decision Process · Value Iteration · Forward Chaining · k-NN · Decision Trees · AI Ethics & Explainability
+```bash
+jupyter notebook
+```
 
-License
+Open the required practical notebook and run the cells.
 
-This project is for academic and educational purposes
+## Concepts Covered
+
+- Minimax Algorithm
+- Alpha-Beta Pruning
+- Expert Systems
+- Constraint Satisfaction Problems
+- Backtracking
+- Naive Bayes
+- Text Classification
+- STRIPS Planning
+- Markov Decision Process
+- Value Iteration
+- Forward Chaining
+- Machine Learning
+- k-Nearest Neighbours
+- Decision Trees
+- AI Ethics and Explainability
+
+## Conclusion
+
+This repository contains nine Artificial Intelligence Lab practicals from Practical 4 to Practical 12.
+
+These practicals provide hands-on experience with different AI techniques and help us understand how Artificial Intelligence can be used to solve real-world problems.
+## Author
+Pantham Mani Sai (92400118932)
+
